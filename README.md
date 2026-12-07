@@ -5,6 +5,7 @@
 [![CI](https://github.com/chethandvg/fertilization-sonification/actions/workflows/ci.yml/badge.svg)](https://github.com/chethandvg/fertilization-sonification/actions/workflows/ci.yml)
 [![Proofs](https://github.com/chethandvg/fertilization-sonification/actions/workflows/proofs.yml/badge.svg)](https://github.com/chethandvg/fertilization-sonification/actions/workflows/proofs.yml)
 [![Licence](https://img.shields.io/badge/licence-PolyForm--Noncommercial--1.0.0-blue)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24953642.svg)](https://doi.org/10.5281/zenodo.24953642)
 
 Part of **[Frequencies of Life](https://chethandvg.github.io/frequencies-of-life/)**, open code for the rhythms of life in which every claim says how it is known: proved, verified, tested, referenced or assumed.
 
@@ -126,7 +127,7 @@ It writes five files into the output folder:
 
 In the score, the third column marks a value that is not a measurement: `(model)` for an output of egg-activation-models, `(assumed)` for an assumption of the piece, `(drawn)` for a random draw and `(interpolated)` for a heart rate that the dataset interpolates between two measured weekly medians, at an age the piece's sweep sets. A row without a mark holds the value of a dataset record, a spike time read from your own calcium trace by the piece's threshold rule (`genesis:MEASURED-TRACE`), the length of that trace (the `time compression` row of movement II), or a point of a time scale itself (time 0, a full hour). The CSV has no column for the claim ids: each row's claim ids are in the `Piece` that `compose` returns and in the example page's table.
 
-A calcium trace is a CSV file with the time in the first column and the value (a fluorescence ratio, say) in the second; header lines are skipped, a byte-order mark at the start is ignored, and the values are stretched to the range from 0 to 1: the smallest becomes 0, and the largest 1 or just under it as long as the values differ by far more than 1e-12 (egg-activation-models divides by their range plus 1e-12). Every manifest and record the tool writes names the piece's creator and its licence (CC BY 4.0), whatever the options, a trace of your own included; no option changes them. The repository holds no audio file: the tool writes the piece.
+A calcium trace is a CSV file with the time in the first column and the value (a fluorescence ratio, say) in the second; header lines are skipped, a byte-order mark at the start is ignored, and the values are stretched to the range from 0 to 1: the smallest becomes 0, and the largest 1 or just under it as long as the values differ by far more than 1e-12 (egg-activation-models divides by their range plus 1e-12). Every manifest and record the tool writes names the piece's creator and its licence (CC BY 4.0), whatever the options, a trace of your own included; no option changes them. The repository holds no audio file: the tool writes the piece. The five files of the released piece (human, seed 0) are attached to the [v0.1.0 release](https://github.com/chethandvg/fertilization-sonification/releases/tag/v0.1.0).
 
 Writing the released piece takes about 12 s and 680 MiB of memory in a release build, and checking it about 14 s and 730 MiB (measured on an AMD Ryzen 7 6800H under Windows); the two WAV files are 54 MB and 53 MB, the manifest 123 kB and the record 26 kB.
 

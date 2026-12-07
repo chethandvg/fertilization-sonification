@@ -1,0 +1,26 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "fertilization-sonification"
+version = "0.1.0"
+description = "A four-movement piece driven by measured and modelled values from fertilisation to the embryo's heartbeat, built on proved maths and tested code, and playable in the browser."
+readme = "README.md"
+license = "PolyForm-Noncommercial-1.0.0"
+authors = [{ name = "Chethan Dandebala Venkatarama" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.22"]
+keywords = ["sonification", "fertilization", "music", "webassembly", "generative-music"]
+classifiers = [
+  "Programming Language :: Rust",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.urls]
+Homepage = "https://chethandvg.github.io/frequencies-of-life/repos/fertilization-sonification/"
+Repository = "https://github.com/chethandvg/fertilization-sonification"
+
+[tool.maturin]
+module-name = "fertilization_sonification"

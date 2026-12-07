@@ -1,0 +1,24 @@
+[package]
+name = "fertilization-sonification-wasm"
+version = "0.1.0"
+edition = "2024"
+license = "PolyForm-Noncommercial-1.0.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+fertilization_sonification_rs = { package = "fertilization-sonification", path = "../.." }
+# Pinned exactly: CI installs the wasm-bindgen CLI of this same version.
+wasm-bindgen = "=0.2.130"
+# Options, pieces, manifests, records and reports cross into JavaScript as plain JSON-shaped objects.
+serde = "1.0.228"
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+
+# A separate workspace, so the core crate's `cargo test` never builds WebAssembly.
+[workspace]

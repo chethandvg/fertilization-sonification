@@ -1,0 +1,51 @@
+[package]
+name = "fertilization-sonification"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A four-movement piece driven by measured and modelled values from fertilisation to the embryo's heartbeat, built on proved maths and tested code, and playable in the browser."
+license = "PolyForm-Noncommercial-1.0.0"
+authors = ["Chethan Dandebala Venkatarama"]
+repository = "https://github.com/chethandvg/fertilization-sonification"
+homepage = "https://chethandvg.github.io/frequencies-of-life/repos/fertilization-sonification/"
+readme = "README.md"
+keywords = ["sonification", "fertilization", "music", "webassembly", "generative-music"]
+categories = ["mathematics", "science"]
+include = ["/src", "/README.md", "/LICENSE", "/LICENSES", "/NOTICE", "/CHANGELOG.md"]
+
+# The command-line tool that writes the piece: `cargo run --release --bin genesis -- --help`.
+[[bin]]
+name = "genesis"
+path = "src/bin/genesis.rs"
+
+[dependencies]
+# Every discrete note is an event of sonification-core, which also writes the manifest.
+sonification-core = { git = "https://github.com/chethandvg/sonification-core", tag = "v0.1.0" }
+# Local form: sonification-core = { path = "../sonification-core" }
+# The calcium trace, zinc sparks, CaMKII decoder and activation events of movement II.
+egg-activation-models = { git = "https://github.com/chethandvg/egg-activation-models", tag = "v0.1.0" }
+# Local form: egg-activation-models = { path = "../egg-activation-models" }
+# Every measured value, read with its claim id.
+biological-rhythms-dataset = { git = "https://github.com/chethandvg/biological-rhythms-dataset", tag = "v0.1.1" }
+# Local form: biological-rhythms-dataset = { path = "../biological-rhythms-dataset" }
+signal-core = { git = "https://github.com/chethandvg/signal-core", tag = "v0.1.0" }
+# Local form: signal-core = { path = "../signal-core" }
+synthesis-theory = { git = "https://github.com/chethandvg/synthesis-theory", tag = "v0.1.0" }
+# Local form: synthesis-theory = { path = "../synthesis-theory" }
+audio-safety-math = { git = "https://github.com/chethandvg/audio-safety-math", tag = "v0.1.0" }
+# Local form: audio-safety-math = { path = "../audio-safety-math" }
+pitch-math = { git = "https://github.com/chethandvg/pitch-math", tag = "v0.1.1" }
+# Local form: pitch-math = { path = "../pitch-math" }
+rhythm-units = { git = "https://github.com/chethandvg/rhythm-units", tag = "v0.1.0" }
+# Local form: rhythm-units = { path = "../rhythm-units" }
+serde = { version = "1.0.228", features = ["derive"] }
+# float_roundtrip parses every number exactly, so a piece round-trips through JSON unchanged.
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+
+[dev-dependencies]
+golden-vectors = { git = "https://github.com/chethandvg/evidence-kernel", tag = "v0.1.0" }
+# Local form: golden-vectors = { path = "../evidence-kernel/crates/golden-vectors" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

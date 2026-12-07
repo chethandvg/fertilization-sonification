@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Genesis: fertilization sonification"
+abstract: "A four-movement piece driven by measured and modelled values from fertilisation to the embryo's heartbeat, built on proved maths and tested code, and playable in the browser."
+authors:
+  - given-names: "Chethan"
+    family-names: "Dandebala Venkatarama"
+    alias: "chethandvg"
+    orcid: "https://orcid.org/0009-0006-6099-343X"
+repository-code: "https://github.com/chethandvg/fertilization-sonification"
+url: "https://chethandvg.github.io/frequencies-of-life/repos/fertilization-sonification/"
+license:
+  - PolyForm-Noncommercial-1.0.0
+  - CC-BY-4.0
+version: 0.1.0
+date-released: "2026-12-07"
+keywords:
+  - sonification
+  - fertilization
+  - music
+  - webassembly
+  - generative-music

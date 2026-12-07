@@ -1,0 +1,35 @@
+name = "fertilization_sonification"
+version = "0.1.0"
+defaultTargets = ["FertilizationSonification"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+# sonification-core's proofs (and, through them, pitch-math's and rhythm-units'):
+# the time compression reuses SonificationCore.timeMap and time_map, the stage
+# chime SonificationCore.linMap, the harmonic ladder PitchMath.harmonic and
+# cents_octave, and the beat spacing RhythmUnits.periodFromHz and hzFromBpm.
+[[require]]
+name = "sonification_core"
+git = "https://github.com/chethandvg/sonification-core"
+rev = "v0.1.0"
+subDir = "proofs"
+# Local form: path = "../../sonification-core/proofs"
+
+# biological-rhythms-dataset's proofs: the gestational age of movement IV is its
+# lerp, so the age's range reuses lerp_at_ends and lerp_between.
+[[require]]
+name = "biological_rhythms_dataset"
+git = "https://github.com/chethandvg/biological-rhythms-dataset"
+rev = "v0.1.1"
+subDir = "proofs"
+# Local form: path = "../../biological-rhythms-dataset/proofs"
+
+[[lean_lib]]
+name = "FertilizationSonification"

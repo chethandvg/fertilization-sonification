@@ -1,0 +1,20 @@
+{
+  "upload_type": "software",
+  "title": "Genesis: fertilization sonification",
+  "description": "A four-movement piece driven by measured and modelled values from fertilisation to the embryo's heartbeat, built on proved maths and tested code, and playable in the browser.",
+  "creators": [
+    {
+      "name": "Dandebala Venkatarama, Chethan",
+      "orcid": "0009-0006-6099-343X"
+    }
+  ],
+  "license": "polyform-noncommercial-1.0.0",
+  "keywords": [
+    "sonification",
+    "fertilization",
+    "music",
+    "webassembly",
+    "generative-music"
+  ],
+  "notes": "Dual licence: the music, audio, video, scores and manifests are under CC BY 4.0 (LICENSES/CC-BY-4.0.txt); the code is under the PolyForm Noncommercial License 1.0.0 (LICENSE). Zenodo records one licence, so this software record shows the code licence."
+}

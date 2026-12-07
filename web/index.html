@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Chethan Dandebala Venkatarama -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Genesis: example page</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 1rem/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 64rem; padding: 1rem; }
+  button, input, select { font: inherit; max-inline-size: 100%; }
+  fieldset { min-inline-size: 0; }
+  fieldset p { margin: 0.5rem 0; }
+  label { display: block; }
+  table { border-collapse: collapse; inline-size: 100%; }
+  caption { font-weight: bold; padding-block: 0.5rem; text-align: start; }
+  th, td { border: 1px solid; padding: 0.25rem 0.5rem; text-align: start; vertical-align: top; }
+  tr[aria-current="true"] { font-weight: bold; outline: 2px solid; outline-offset: -2px; }
+  .scroll { overflow: auto; }
+  .score { max-block-size: 30rem; }
+  .score table { min-inline-size: 56rem; }
+  #status { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Genesis</h1>
+  <p>A piece in four movements, from fertilisation to the embryo's heartbeat. This page composes and renders it here, in your browser, with the WebAssembly package of fertilization-sonification.</p>
+  <p>Nothing here is a recording: fertilisation makes no sound we could hear. Every sound is documented: most translate a measured or modelled rhythm into sound, and those that carry no data (a swell, hour ticks, the random notes of a chime burst, a second heartbeat, a noise bed and a held chord) are labelled as such. In the score below, a value that is not a measurement is marked: (model) for a model output, (assumed) for an assumption of the piece, (drawn) for a random draw and (interpolated) for a heart rate between two measured weekly medians.</p>
+  <p>This is a plain example of how the package is used. A styled player will follow.</p>
+  <noscript><p>This page needs JavaScript and WebAssembly.</p></noscript>
+
+  <section aria-labelledby="listen-heading">
+    <h2 id="listen-heading">Listen</h2>
+    <form id="options">
+      <fieldset id="fields">
+        <legend>Options</legend>
+        <p>
+          <label for="species">Egg activation and ciliary beat rate of movement II</label>
+          <select id="species" name="species">
+            <option value="human" selected>human</option>
+            <option value="mouse">mouse</option>
+          </select>
+        </p>
+        <p>
+          <label for="seed">Seed of the random elements (0 to 4294967295)</label>
+          <input id="seed" name="seed" type="number" inputmode="numeric" min="0" max="4294967295" step="1" value="0" required>
+        </p>
+        <p>
+          <label for="sample_rate">Sample rate</label>
+          <select id="sample_rate" name="sample_rate">
+            <option value="44100" selected>44,100 Hz, the released piece</option>
+            <option value="22050">22,050 Hz, a preview in about half the time and memory</option>
+            <option value="11025">11,025 Hz, a preview in about a quarter</option>
+          </select>
+        </p>
+      </fieldset>
+    </form>
+    <p>
+      <button type="button" id="render" disabled>Render the audio</button>
+      <button type="button" id="play" disabled>Play</button>
+      <span id="position"></span>
+    </p>
+    <p><progress id="busy" aria-label="Rendering the audio" hidden></progress></p>
+    <p id="status" role="status">Nothing is loaded yet. If this line stays, build the WebAssembly package and serve the repository root over http (bindings/wasm/README.md says how).</p>
+  </section>
+
+  <section>
+    <div class="scroll" role="region" aria-labelledby="movements-caption" tabindex="0">
+      <table>
+        <caption id="movements-caption">Movements</caption>
+        <thead>
+          <tr>
+            <th scope="col">Movement</th>
+            <th scope="col">Starts at</th>
+            <th scope="col">Lasts</th>
+            <th scope="col">Notes (events)</th>
+            <th scope="col">Continuous layers</th>
+          </tr>
+        </thead>
+        <tbody id="movement-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="scroll score" role="region" aria-labelledby="score-caption" tabindex="0">
+      <table>
+        <caption id="score-caption">Score: one row for each mapped biological event</caption>
+        <thead>
+          <tr>
+            <th scope="col">Movement</th>
+            <th scope="col">Biological event</th>
+            <th scope="col">Real value or time</th>
+            <th scope="col">Audio time (s)</th>
+            <th scope="col">Mapping</th>
+            <th scope="col">Claims</th>
+          </tr>
+        </thead>
+        <tbody id="score-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Music, audio, score and manifest: <a href="../LICENSES/CC-BY-4.0.txt">CC BY 4.0</a>, Chethan Dandebala Venkatarama. Code: <a href="../LICENSE">PolyForm Noncommercial 1.0.0</a>.</p>
+</footer>
+<script type="module" src="main.mjs"></script>
+</body>
+</html>

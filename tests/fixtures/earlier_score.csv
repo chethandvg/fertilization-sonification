@@ -1,0 +1,83 @@
+# The score of the earlier Genesis piece (genesis_sonification.py, numpy's random generator), reduced to
+# the columns this repository's test compares: movement, biological event and audio time, in the earlier order.
+# Under the decision of 2026-12-07 recorded in AUTHORSHIP.md (SplitMix64 for every random number), the new
+# piece draws other random numbers than the earlier one, so only some rows are comparable:
+#   fixed    the event and its audio time do not depend on a random draw or on a changed value: the new
+#            score must give the same time, within tolerance_s (0.011 s: both scores are written to 0.01 s).
+#   dataset  the time depends on a measured value that now comes from biological-rhythms-dataset, where it
+#            differs from the number the earlier code had typed in (division times, the heart-rate curve):
+#            the new time must lie within tolerance_s of the earlier one.
+#   random   the time depends on a random draw (sperm beat rates and entries, the jitter of the calcium
+#            spikes from the third on, and the CaMKII thresholds, which integrate those spikes): only the
+#            row's place, movement and event are compared.
+# The event text is compared exactly, except in the 'embryo heart' rows, whose text holds the gestational
+# age: the earlier piece ran from 5.5 to 10 weeks with an assumed 100 bpm at 5.5 weeks, the new one over the
+# 6.5 to 10.5 weeks the dataset covers.
+movement,event,audio_s,basis,tolerance_s
+I Approach,sperm 1 flagellar beat,5.20,random,
+I Approach,sperm 2 flagellar beat,10.00,random,
+I Approach,sperm 3 flagellar beat,8.10,random,
+I Approach,sperm 4 flagellar beat,3.20,random,
+I Approach,sperm 5 flagellar beat,8.10,random,
+I Approach,sperm 6 flagellar beat,10.70,random,
+I Approach,sperm 7 flagellar beat,10.40,random,
+I Approach,sperm 8 flagellar beat,0.00,random,
+I Approach,sperm 9 flagellar beat,2.40,random,
+I Approach,sperm 10 flagellar beat,3.80,random,
+I Approach,sperm 11 flagellar beat,5.30,random,
+I Approach,sperm 12 flagellar beat,3.80,random,
+I Approach,sperm-egg fusion,34.00,fixed,0.011
+II Activation,time compression,35.50,fixed,0.011
+II Activation,oviduct cilia / micro-vibration bed,35.50,fixed,0.011
+II Activation,Ca2+ spike 1,35.50,fixed,0.011
+II Activation,Ca2+ spike 2,39.23,fixed,0.011
+II Activation,Ca2+ spike 3,43.12,random,
+II Activation,Ca2+ spike 4,47.40,random,
+II Activation,Ca2+ spike 5,51.90,random,
+II Activation,Ca2+ spike 6,56.15,random,
+II Activation,Ca2+ spike 7,60.62,random,
+II Activation,Ca2+ spike 8,65.87,random,
+II Activation,Ca2+ spike 9,70.61,random,
+II Activation,Ca2+ spike 10,75.57,random,
+II Activation,Ca2+ spike 11,81.41,random,
+II Activation,Ca2+ spike 12,87.18,random,
+II Activation,Ca2+ spike 13,92.92,random,
+II Activation,Ca2+ spike 14,99.00,random,
+II Activation,Ca2+ spike 15,105.46,random,
+II Activation,Ca2+ spike 16,111.75,random,
+II Activation,Ca2+ spike 17,118.12,random,
+II Activation,Ca2+ spike 18,125.42,random,
+II Activation,Ca2+ spike 19,132.87,random,
+II Activation,Ca2+ spike 20,140.40,random,
+II Activation,Ca2+ spike 21,148.58,random,
+II Activation,real-time marker: 1 h,55.50,fixed,0.011
+II Activation,real-time marker: 2 h,75.50,fixed,0.011
+II Activation,real-time marker: 3 h,95.50,fixed,0.011
+II Activation,real-time marker: 4 h,115.50,fixed,0.011
+II Activation,real-time marker: 5 h,135.50,fixed,0.011
+II Activation,zinc spark 1,35.83,fixed,0.011
+II Activation,Cortical granule exocytosis / zona block,37.96,random,
+II Activation,Resumption of meiosis (anaphase II),52.20,random,
+II Activation,Second polar body extruded,71.41,random,
+II Activation,Recruitment of maternal mRNAs,105.80,random,
+II Activation,Pronuclei form; oscillations cease,150.43,random,
+III Cleavage,time compression,157.00,fixed,0.011
+III Cleavage,1-cell stage,157.00,fixed,0.011
+III Cleavage,2-cell stage,174.97,dataset,0.7
+III Cleavage,3-cell stage,181.70,dataset,0.7
+III Cleavage,4-cell stage,183.39,dataset,0.7
+III Cleavage,5-cell stage,190.32,dataset,0.7
+III Cleavage,6-cell stage,192.93,dataset,0.7
+III Cleavage,7-cell stage,195.22,dataset,0.7
+III Cleavage,8-cell stage,197.18,dataset,0.7
+III Cleavage,12-cell stage,203.19,dataset,0.7
+III Cleavage,16-cell stage,207.49,dataset,0.7
+III Cleavage,24-cell stage,211.78,dataset,0.7
+III Cleavage,32-cell stage,214.36,dataset,0.7
+III Cleavage,blastocoel cavity forms,221.81,dataset,0.7
+IV Heart,mother's heartbeat,233.50,fixed,0.011
+IV Heart,embryo heart 5.6 weeks GA,235.50,fixed,0.011
+IV Heart,embryo heart 6.9 weeks GA,254.92,dataset,2.5
+IV Heart,embryo heart 7.9 weeks GA,270.30,dataset,2.5
+IV Heart,embryo heart 8.8 weeks GA,284.07,dataset,2.5
+IV Heart,embryo heart 9.6 weeks GA,297.75,dataset,2.5

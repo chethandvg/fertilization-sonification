@@ -1,0 +1,25 @@
+{
+  "name": "@chethandvg/fertilization-sonification",
+  "version": "0.1.0",
+  "description": "A four-movement piece driven by measured and modelled values from fertilisation to the embryo's heartbeat, built on proved maths and tested code, and playable in the browser.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "author": "Chethan Dandebala Venkatarama",
+  "homepage": "https://chethandvg.github.io/frequencies-of-life/repos/fertilization-sonification/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chethandvg/fertilization-sonification.git",
+    "directory": "bindings/wasm"
+  },
+  "keywords": ["sonification", "fertilization", "music", "webassembly", "generative-music"],
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "cargo build --release --target wasm32-unknown-unknown && wasm-bindgen --target nodejs --out-dir pkg/node target/wasm32-unknown-unknown/release/fertilization_sonification_wasm.wasm && wasm-bindgen --target web --out-dir pkg/web target/wasm32-unknown-unknown/release/fertilization_sonification_wasm.wasm",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "golden-vectors": "github:chethandvg/evidence-kernel#v0.1.0"
+  }
+}

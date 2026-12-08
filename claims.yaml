@@ -160,7 +160,7 @@ claims:
     statement: "Human sperm flagella beat at a median of 10 Hz in a high-viscosity medium and of 19 Hz in diluted semen (Gallagher et al. 2019), and at a median of 11.7 Hz in head-adhered sperm hyperactivated with 4-aminopyridine (Ooi et al. 2014). Movement I keeps its voices' beat rates between the first two and moves its winning voice to the third."
     value: {min: 10, max: 19, unit: "Hz"}
     species: "Homo sapiens"
-    method: "High-speed imaging with flagellar tracking; the values are read from the records of biological-rhythms-dataset v0.1.1, which give the conditions and sample sizes"
+    method: "High-speed imaging with flagellar tracking; the values are read from the records of biological-rhythms-dataset v0.1.2, which give the conditions and sample sizes"
     depends_on: ["bio:HUMAN-SPERM-BEAT-VISCOUS@1", "bio:HUMAN-SPERM-BEAT-DILUTED-SEMEN@1", "bio:HUMAN-SPERM-BEAT-HYPERACTIVATED@1"]
     sources:
       - {cite: "Gallagher et al. 2019, Human Reproduction 34(7):1173-1185", doi: "10.1093/humrep/dez056", pmid: "31170729"}
@@ -172,7 +172,7 @@ claims:
     statement: "The cilia of the human fallopian tube beat at a mean of 5.3 Hz (Lyons et al. 2002) and those of the mouse fallopian tube at a mean of 23.3 Hz (Bylander et al. 2010). The loudness of movement II's drone flutters at the rate of the species chosen."
     value: {min: 5.3, max: 23.3, unit: "Hz"}
     species: "Homo sapiens (5.3 Hz); Mus musculus (23.3 Hz)"
-    method: "Recordings of ciliary beating in tube tissue ex vivo; the values are read from the records of biological-rhythms-dataset v0.1.1"
+    method: "Recordings of ciliary beating in tube tissue ex vivo; the values are read from the records of biological-rhythms-dataset v0.1.2"
     depends_on: ["bio:HUMAN-OVIDUCT-CILIA-BEAT@1", "bio:MOUSE-OVIDUCT-CILIA-BEAT@1"]
     sources:
       - {cite: "Lyons et al. 2002, Human Reproduction 17(3):584-588", doi: "10.1093/humrep/17.3.584", pmid: "11870107"}
@@ -184,7 +184,7 @@ claims:
     statement: "In human embryos the mean times from insemination to 2, 3, 4, 5, 6, 7 and 8 cells are 27.48, 37.78, 40.4, 51.04, 54.25, 57.57 and 61.51 h, to compaction 87.75 h, to the start of blastulation 99.18 h and to the expanded blastocyst 110.82 h (Lorenzo Rodríguez et al. 2026). Movement III places its harmonics, its chimes and its noise at these times."
     value: {min: 27.48, max: 110.82, unit: "h"}
     species: "Homo sapiens"
-    method: "Time-lapse imaging of embryos from oocyte-donation cycles fertilised with fresh ejaculated partner sperm (mostly ICSI), in a single-centre retrospective cohort; the values are read from the records of biological-rhythms-dataset v0.1.1"
+    method: "Time-lapse imaging of embryos from oocyte-donation cycles fertilised with fresh ejaculated partner sperm (mostly ICSI), in a single-centre retrospective cohort; the values are read from the records of biological-rhythms-dataset v0.1.2"
     depends_on: ["bio:HUMAN-EMBRYO-T2@1", "bio:HUMAN-EMBRYO-T3@1", "bio:HUMAN-EMBRYO-T4@1", "bio:HUMAN-EMBRYO-T5@1", "bio:HUMAN-EMBRYO-T6@1", "bio:HUMAN-EMBRYO-T7@1", "bio:HUMAN-EMBRYO-T8@1", "bio:HUMAN-EMBRYO-TM@1", "bio:HUMAN-EMBRYO-TSB@1", "bio:HUMAN-EMBRYO-TEB@1"]
     sources:
       - {cite: "Lorenzo Rodríguez et al. 2026, JBRA Assisted Reproduction 30(2):258-267", doi: "10.5935/1518-0557.20260005", pmid: "41842690"}
@@ -195,7 +195,7 @@ claims:
     statement: "The median human embryonic heart rate is 117, 146, 174, 176 and 174 beats per minute at 6, 7, 8, 9 and 10 weeks of gestation (Ouyang et al. 2020). Movement IV plays the rates between these medians, as the dataset interpolates them."
     value: {min: 117, max: 176, unit: "bpm"}
     species: "Homo sapiens"
-    method: "Early ultrasound measurements in singleton pregnancies after IVF; the values are read from the records of biological-rhythms-dataset v0.1.1"
+    method: "Early ultrasound measurements in singleton pregnancies after IVF; the values are read from the records of biological-rhythms-dataset v0.1.2"
     depends_on: ["bio:HUMAN-EHR-6W@1", "bio:HUMAN-EHR-7W@1", "bio:HUMAN-EHR-8W@1", "bio:HUMAN-EHR-9W@1", "bio:HUMAN-EHR-10W@1", "bio:HEART-RATE-AT@1", "bio:HEART-RATE-WEEK-PLACEMENT@1"]
     sources:
       - {cite: "Ouyang et al. 2020, BMC Pregnancy and Childbirth 20:533", doi: "10.1186/s12884-020-03186-2", pmid: "32928137"}

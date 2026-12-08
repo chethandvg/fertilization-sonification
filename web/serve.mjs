@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 // The repository's folder, as the file system itself spells it (fileFor compares with that).
 const ROOT = realpathSync.native(fileURLToPath(new URL("..", import.meta.url)));
-// What the page loads: its own folder, the browser build of the package and the two licence texts it
+// What the page loads: its own folder, the browser build of the package and the licence texts it
 // links to. A name that ends in a slash is a folder. The rest of the repository's folder (git's own
 // files, the sources, build outputs, the tool's output, local files) is not served.
 const SERVED = ["web/", "bindings/wasm/pkg/web/", "LICENSES/", "LICENSE"];

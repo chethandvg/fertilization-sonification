@@ -4,6 +4,17 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08
+
+### Changed
+
+- First release on the package registries: `fertilization-sonification` on [crates.io](https://crates.io/crates/fertilization-sonification) and [PyPI](https://pypi.org/project/fertilization-sonification/), and `@chethandvg/fertilization-sonification` on [npm](https://www.npmjs.com/package/@chethandvg/fertilization-sonification). No function has changed since 0.1.0, and the two WAV files of the released piece are byte for byte those attached to the v0.1.0 release.
+- A record written by this version names `0.1.1`, and its manifest names sonification-core 0.1.1. So the record and the manifest of a render differ from 0.1.0's in those two fields and in the SHA-256 of the manifest's text that the record holds. In the golden vectors only the manifests' version field changed.
+- The Python package comes as wheels for Linux (x86-64 and arm64), macOS (Intel and Apple silicon) and Windows (x86-64), and as a source package. The npm package now carries the LICENSE and NOTICE files, as the wheels already did, and the READMEs of both packages name the licences, among them that of the dataset's records, which are built in (CC BY-NC 4.0); both packages carry that licence's text.
+- The npm package has two builds, each with TypeScript declarations: one for Node, ready as soon as it is loaded, and one for browsers under `/web`.
+- The crates this one builds on (sonification-core, egg-activation-models, biological-rhythms-dataset, signal-core, synthesis-theory, audio-safety-math, pitch-math, rhythm-units) now come from crates.io instead of GitHub tags. They are pinned to exact versions, as the tags pinned them, and so is dynamics-core, which egg-activation-models builds on: the bytes of a render depend on them. The other dependencies (rustfft and serde_json among them) are not pinned, as before.
+- A release now runs the repository's whole ci and builds every package before it uploads anything: the crate is built from its packaged form, each wheel and the source package are installed alone and the Python tests run against them, and the npm package is installed alone and loaded. ci does the same on every push, with one wheel.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

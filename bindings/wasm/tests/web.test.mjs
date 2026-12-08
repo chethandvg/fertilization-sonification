@@ -205,6 +205,7 @@ test("the local server serves the page's files, and only those, with the types a
       ["/bindings/wasm/pkg/web/fertilization_sonification_wasm_bg.wasm", "application/wasm"],
       ["/LICENSE", "text/plain; charset=utf-8"],
       ["/LICENSES/CC-BY-4.0.txt", "text/plain; charset=utf-8"],
+      ["/LICENSES/CC-BY-NC-4.0.txt", "text/plain; charset=utf-8"],
     ]) {
       const response = await fetch(origin + path);
       assert.equal(response.status, 200, path);

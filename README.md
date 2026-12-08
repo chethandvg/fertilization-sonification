@@ -6,6 +6,9 @@
 [![Proofs](https://github.com/chethandvg/fertilization-sonification/actions/workflows/proofs.yml/badge.svg)](https://github.com/chethandvg/fertilization-sonification/actions/workflows/proofs.yml)
 [![Licence](https://img.shields.io/badge/licence-PolyForm--Noncommercial--1.0.0-blue)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24953642.svg)](https://doi.org/10.5281/zenodo.24953642)
+[![crates.io](https://img.shields.io/crates/v/fertilization-sonification)](https://crates.io/crates/fertilization-sonification)
+[![PyPI](https://img.shields.io/pypi/v/fertilization-sonification)](https://pypi.org/project/fertilization-sonification/)
+[![npm](https://img.shields.io/npm/v/@chethandvg/fertilization-sonification)](https://www.npmjs.com/package/@chethandvg/fertilization-sonification)
 
 Part of **[Frequencies of Life](https://chethandvg.github.io/frequencies-of-life/)**, open code for the rhythms of life in which every claim says how it is known: proved, verified, tested, referenced or assumed.
 
@@ -69,8 +72,10 @@ The library has two steps, so that the score exists before any audio does:
 
 ```toml
 [dependencies]
-fertilization-sonification = { git = "https://github.com/chethandvg/fertilization-sonification", tag = "v0.1.0" }
+fertilization-sonification = "0.1.1"
 ```
+
+The crate pins the project's other crates to exact versions, because the bytes of a render depend on them. A project that uses it together with those crates must use the same versions of them.
 
 ```rust
 use fertilization_sonification::{Options, check, compose, render, score_csv};
@@ -104,6 +109,8 @@ The options are the species whose egg and whose ciliary beat rate drive movement
 
 ### The command-line tool
 
+From a clone, as below. Or install the tool with `cargo install fertilization-sonification` and write `genesis` in place of `cargo run --release --bin genesis --`.
+
 ```bash
 cargo run --release --bin genesis -- --out output      # the released piece
 cargo run --release --bin genesis -- check output      # check the five files against each other
@@ -127,16 +134,16 @@ It writes five files into the output folder:
 
 In the score, the third column marks a value that is not a measurement: `(model)` for an output of egg-activation-models, `(assumed)` for an assumption of the piece, `(drawn)` for a random draw and `(interpolated)` for a heart rate that the dataset interpolates between two measured weekly medians, at an age the piece's sweep sets. A row without a mark holds the value of a dataset record, a spike time read from your own calcium trace by the piece's threshold rule (`genesis:MEASURED-TRACE`), the length of that trace (the `time compression` row of movement II), or a point of a time scale itself (time 0, a full hour). The CSV has no column for the claim ids: each row's claim ids are in the `Piece` that `compose` returns and in the example page's table.
 
-A calcium trace is a CSV file with the time in the first column and the value (a fluorescence ratio, say) in the second; header lines are skipped, a byte-order mark at the start is ignored, and the values are stretched to the range from 0 to 1: the smallest becomes 0, and the largest 1 or just under it as long as the values differ by far more than 1e-12 (egg-activation-models divides by their range plus 1e-12). Every manifest and record the tool writes names the piece's creator and its licence (CC BY 4.0), whatever the options, a trace of your own included; no option changes them. The repository holds no audio file: the tool writes the piece. The five files of the released piece (human, seed 0) are attached to the [v0.1.0 release](https://github.com/chethandvg/fertilization-sonification/releases/tag/v0.1.0).
+A calcium trace is a CSV file with the time in the first column and the value (a fluorescence ratio, say) in the second; header lines are skipped, a byte-order mark at the start is ignored, and the values are stretched to the range from 0 to 1: the smallest becomes 0, and the largest 1 or just under it as long as the values differ by far more than 1e-12 (egg-activation-models divides by their range plus 1e-12). Every manifest and record the tool writes names the piece's creator and its licence (CC BY 4.0), whatever the options, a trace of your own included; no option changes them. The repository holds no audio file: the tool writes the piece. The five files of the released piece (human, seed 0) are attached to the [v0.1.0 release](https://github.com/chethandvg/fertilization-sonification/releases/tag/v0.1.0). A render with 0.1.1 gives the same two WAV files and the same score; its manifest and its record differ from those only in the versions they name, and the record in the SHA-256 of the manifest's text.
 
 Writing the released piece takes about 12 s and 680 MiB of memory in a release build, and checking it about 14 s and 730 MiB (measured on an AMD Ryzen 7 6800H under Windows); the two WAV files are 54 MB and 53 MB, the manifest 123 kB and the record 26 kB.
 
 ### Python
 
-The bindings build the Rust core with maturin, so pip needs a Rust toolchain. Options, pieces, manifests and records are plain dicts; the full mix is a numpy array and WAV files are `bytes`.
+pip installs a wheel on the usual Linux, macOS and Windows platforms (listed in [bindings/python](bindings/python)); elsewhere it builds the source package, which needs a Rust toolchain. Options, pieces, manifests and records are plain dicts; the full mix is a numpy array and WAV files are `bytes`.
 
 ```bash
-pip install "git+https://github.com/chethandvg/fertilization-sonification@v0.1.0#subdirectory=bindings/python"
+pip install fertilization-sonification
 ```
 
 ```python
@@ -156,10 +163,14 @@ More in [bindings/python](bindings/python).
 
 ### JavaScript / WebAssembly
 
-Build steps are in [bindings/wasm](bindings/wasm). Options, pieces, manifests and records are plain objects; the full mix is a `Float64Array` and WAV files are `Uint8Array`s. The seed and the sample rate are ordinary numbers that must be whole and in range, so nothing is truncated or wrapped.
+```bash
+npm install @chethandvg/fertilization-sonification
+```
+
+The package has a build for Node, ready as soon as it is loaded, and a build for browsers under `/web`, shown here; more in [bindings/wasm](bindings/wasm). Options, pieces, manifests and records are plain objects; the full mix is a `Float64Array` and WAV files are `Uint8Array`s. The seed and the sample rate are ordinary numbers that must be whole and in range, so nothing is truncated or wrapped.
 
 ```js
-import init, { compose, render, check } from "./pkg/web/fertilization_sonification_wasm.js";
+import init, { compose, render, check } from "@chethandvg/fertilization-sonification/web";
 
 await init();
 const brief = { approach_seconds: 6, activation_seconds: 6, cleavage_seconds: 6, heart_seconds: 6, sample_rate: 2000 };
@@ -322,4 +333,4 @@ If you use this work, please cite it. GitHub's **Cite this repository** button g
 
 ## Licence
 
-Code: free for non-commercial use under the PolyForm Noncommercial License 1.0.0 ([LICENSE](LICENSE)). For commercial use, see [COMMERCIAL.md](COMMERCIAL.md). Music, audio, video, scores and manifests: CC BY 4.0 ([LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)). Copyright notices are in [NOTICE](NOTICE).
+Code: free for non-commercial use under the PolyForm Noncommercial License 1.0.0 ([LICENSE](LICENSE)). For commercial use, see [COMMERCIAL.md](COMMERCIAL.md). Music, audio, video, scores and manifests: CC BY 4.0 ([LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)). The measured values are the records of [biological-rhythms-dataset](https://github.com/chethandvg/biological-rhythms-dataset), which are built into the crate and its packages; they are data under CC BY-NC 4.0 ([LICENSES/CC-BY-NC-4.0.txt](LICENSES/CC-BY-NC-4.0.txt), a copy of the dataset's; both packages carry it). Copyright notices are in [NOTICE](NOTICE).

@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "fertilization-sonification"
-version = "0.1.0"
+version = "0.1.1"
 description = "A four-movement piece driven by measured and modelled values from fertilisation to the embryo's heartbeat, built on proved maths and tested code, and playable in the browser."
 readme = "README.md"
 license = "PolyForm-Noncommercial-1.0.0"
@@ -15,7 +15,7 @@ keywords = ["sonification", "fertilization", "music", "webassembly", "generative
 classifiers = [
   "Programming Language :: Rust",
   "Programming Language :: Python :: 3",
-  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Multimedia :: Sound/Audio",
 ]
 
 [project.urls]

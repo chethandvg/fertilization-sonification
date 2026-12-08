@@ -14,8 +14,8 @@ license:
   - PolyForm-Noncommercial-1.0.0
   - CC-BY-4.0
 doi: 10.5281/zenodo.24953642
-version: 0.1.0
-date-released: "2026-12-07"
+version: 0.1.1
+date-released: "2026-12-08"
 keywords:
   - sonification
   - fertilization

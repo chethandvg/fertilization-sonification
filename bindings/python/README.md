@@ -3,10 +3,10 @@
 Python bindings for [fertilization-sonification](https://github.com/chethandvg/fertilization-sonification), built from the Rust core with PyO3 and maturin. The functions have the Rust names. In CI the shared golden vectors check that `compose`, `mix`, `render` and `score_csv` give the results of the reference implementation; this package's own tests check the other functions.
 
 ```bash
-pip install "git+https://github.com/chethandvg/fertilization-sonification@v0.1.0#subdirectory=bindings/python"
+pip install fertilization-sonification
 ```
 
-pip builds the package from source, so it needs a Rust toolchain. The package depends on numpy only.
+Wheels are published for Linux (x86-64 and arm64, glibc 2.17 or later), macOS (Intel and Apple silicon) and Windows (x86-64), for CPython 3.10 or later. On any other platform or interpreter (PyPy, free-threaded CPython) pip builds the source package, which needs a Rust toolchain; those builds are not tested. The package depends on numpy only.
 
 ```python
 from pathlib import Path
@@ -60,3 +60,5 @@ print(fs.compose(brief | {"trace": trace})["info"]["title"])  # Genesis (measure
 **Cost.** Rendering the released piece (308 s at 44.1 kHz) with `render` took 11.2 s, `mix` 9.0 s for an array of 27 million samples (207 MiB), and `check` 13.9 s, in one run each on an AMD Ryzen 7 6800H under Windows.
 
 **Checks.** The same piece gives the same bytes on one build; on another platform the last bits of a sample can differ, and with them a byte of a WAV file. CI runs the tests on Linux and Windows: every golden vector within its tolerance (1e-9; texts and the SHA-256s of four short pieces exactly), determinism, the check of the artefacts against each other, the error cases, and that the installed package ships LICENSE and NOTICE. The full-length piece is not rendered in CI.
+
+**Licence.** Code: PolyForm Noncommercial License 1.0.0 ([LICENSE](https://github.com/chethandvg/fertilization-sonification/blob/main/LICENSE), in the package). Music, audio, scores and manifests: CC BY 4.0 ([text](https://github.com/chethandvg/fertilization-sonification/blob/main/LICENSES/CC-BY-4.0.txt)). The package also has the records of [biological-rhythms-dataset](https://github.com/chethandvg/biological-rhythms-dataset) built in; they are data under CC BY-NC 4.0 ([text](https://github.com/chethandvg/biological-rhythms-dataset/blob/main/LICENSES/CC-BY-NC-4.0.txt), in the package as `LICENSE-CC-BY-NC-4.0.txt`).

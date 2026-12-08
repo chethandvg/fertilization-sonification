@@ -3,15 +3,13 @@
 WebAssembly build of [fertilization-sonification](https://github.com/chethandvg/fertilization-sonification) for browsers and Node. The functions have the Rust names. WebAssembly has its own maths library, so results that use exp, log, pow, sin or cos (rendered samples among them) can differ from the native build in their last bits; CI checks `compose`, `mix`, `render` and `score_csv` against the shared golden vectors within their tolerance (1e-9), and the SHA-256s of four short rendered pieces exactly; this package's own tests check the other functions.
 
 ```bash
-npm install
-npm run build   # pkg/web for browsers, pkg/node for Node
-npm test
+npm install @chethandvg/fertilization-sonification
 ```
 
-Building needs Rust with the `wasm32-unknown-unknown` target and the `wasm-bindgen` CLI at the version pinned in `Cargo.toml`. `npm test` is run under Node 24, the version CI uses, and `package.json` asks for that version or a later one (`engines`); the tests have not been tried under an earlier one.
+In Node the package is ready as soon as it is loaded, with `require` or with `import`:
 
 ```js
-const genesis = require("./pkg/node/fertilization_sonification_wasm.js");
+const genesis = require("@chethandvg/fertilization-sonification");
 
 // Composing is pure data. Without options it is the released piece.
 const piece = genesis.compose();
@@ -28,7 +26,18 @@ const report = genesis.check(out.record, out.manifest_json, out.stem_wav, out.wa
 console.log(report.pass); // true
 ```
 
-In a browser, import `pkg/web/fertilization_sonification_wasm.js` as a module and await its default export once before calling the functions; `web/worker.mjs` does so.
+The `/web` build is for browsers. It is an ES module that fetches its `.wasm` file from beside itself, so wait for its default export once before calling anything. The bare name below needs a bundler or an import map; a page can also import the file by its path, `pkg/web/fertilization_sonification_wasm.js`, as `web/worker.mjs` does. A bundler that builds for browsers gets this build for the package's bare name too.
+
+```js
+import init, * as genesis from "@chethandvg/fertilization-sonification/web";
+
+await init();
+console.log(genesis.version()); // "0.1.1"
+```
+
+If your bundler does not copy the `.wasm` file for you, import it by its path, `@chethandvg/fertilization-sonification/pkg/web/fertilization_sonification_wasm_bg.wasm`, and hand its address to the default export: `await init({ module_or_path: url })`.
+
+Both builds come with TypeScript declarations. `package.json` asks for Node 24 or later (`engines`), the version the tests run under.
 
 **Values.** Options, pieces, manifests, records and reports are plain objects in the JSON shape of the Rust types (typed arrays inside them are accepted). The full mix comes back as a `Float64Array`, WAV files as `Uint8Array`s.
 
@@ -44,9 +53,23 @@ In a browser, import `pkg/web/fertilization_sonification_wasm.js` as a module an
 
 **Errors.** Invalid input throws an `Error` with the Rust error's message, which names the option or field. When an object cannot be read as the Rust type, the message starts with the argument's name: ``options: unknown field `tempo`, expected one of …`` or `options: seed must be a whole number from 0 to 4294967295, got 1.5`. An array where an object is meant is an error, and so is a score row given as an array. Text arguments must be strings and `time_unit_s` a number: `"60"` is an error, not 60. The two WAV files of `check` must be `Uint8Array`s (a Node `Buffer` is one): `stem_wav must be a Uint8Array` for a file's name, `undefined`, an `ArrayBuffer` or an array of numbers. Objects are read through `JSON.stringify`, which alone would write `NaN` and the infinities as `null`, leave out a field whose value is a function or a symbol (`seed: getSeed` written for `seed: getSeed()`), and write a `Map`, a `Set`, a `Promise` (options that were not awaited) and most other built-in objects as `{}`. All of these are errors wherever they stand in an object, also in a field that may be left out: a number must be finite, and an object must be a plain object, an array or a typed array. Two things follow from reading as `JSON.stringify` does. An object with a `toJSON` method is read as what that method returns, and these rules apply to that: a `Date` is its ISO text and a `URL` its address, which pass where text is meant (a title) and are an error of the wrong type elsewhere (`seed: new Date()`). And an object is known by its tag (`Object.prototype.toString`): an instance of a class of your own is read as a plain object, by its own fields, unless the class sets `Symbol.toStringTag`, in which case it is refused under that name, as a module namespace object is (`Module`). The messages are `options: NaN and the infinities are not JSON numbers` and, as in Python, `options: a value of type Promise cannot be read as JSON` (or `function`, `symbol`, `bigint`, `Map`, `DataView` and so on). Only `undefined` is a field left out. Objects made in another realm (an iframe, a Node `vm` context) are known for what they are, a `Uint8Array` among them. As in Rust, `check` throws for files it cannot check at all, a record and a manifest at two sample rates among them.
 
+**Licence.** Code: PolyForm Noncommercial License 1.0.0 ([LICENSE](https://github.com/chethandvg/fertilization-sonification/blob/main/LICENSE), in the package). Music, audio, scores and manifests: CC BY 4.0 ([text](https://github.com/chethandvg/fertilization-sonification/blob/main/LICENSES/CC-BY-4.0.txt)). The package also has the records of [biological-rhythms-dataset](https://github.com/chethandvg/biological-rhythms-dataset) built in; they are data under CC BY-NC 4.0 ([text](https://github.com/chethandvg/biological-rhythms-dataset/blob/main/LICENSES/CC-BY-NC-4.0.txt), in the package as `LICENSE-CC-BY-NC-4.0.txt`).
+
+## Building from source
+
+These steps are for a clone of the repository, in `bindings/wasm`; the installed package holds only the two builds.
+
+```bash
+npm install
+npm run build   # pkg/web for browsers, pkg/node for Node
+npm test
+```
+
+Building needs Rust with the `wasm32-unknown-unknown` target and the `wasm-bindgen` CLI at the version pinned in `Cargo.toml`. `npm test` is run under Node 24, the version CI uses; the tests have not been tried under an earlier one.
+
 ## The example page
 
-[`web/`](../../web) holds a plain page that plays the piece in a browser:
+[`web/`](https://github.com/chethandvg/fertilization-sonification/tree/main/web) is in the repository, not in the npm package. It holds a plain page that plays the piece in a browser:
 
 | File | What it is |
 |---|---|

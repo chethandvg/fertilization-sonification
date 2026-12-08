@@ -16,7 +16,8 @@ changes this repository documents. It has four parts.
    `egg_models.py` (spike times, the calcium trace, zinc sparks, the CaMKII
    decoder, activation events) with SplitMix64.
 2. The measured values, typed here from the records of
-   biological-rhythms-dataset v0.1.1, each with its claim id and DOI. The Rust
+   biological-rhythms-dataset v0.1.1 (the records of v0.1.2, which the crate reads, are the same),
+   each with its claim id and DOI. The Rust
    crate reads them through that crate's API; a retyped number that disagreed
    would show up as a failing vector.
 3. An independent Python version of the part of sonification-core the piece
@@ -45,7 +46,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 CARGO = (HERE.parent / "Cargo.toml").read_text(encoding="utf-8")
-SONIFICATION_CORE = re.search(r'^sonification-core = \{.*tag = "v([^"]+)"', CARGO, re.M)[1]
+SONIFICATION_CORE = re.search(r'^sonification-core = "=([^"]+)"', CARGO, re.M)[1]
 CLOSE = {"rel": 1e-9, "abs": 1e-9}
 
 
